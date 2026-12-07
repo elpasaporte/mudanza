@@ -1,7 +1,7 @@
 // Package entry holds what an import reads and what it writes: logins and
 // passkeys taken from an export, and the gopass entries made of them.
 //
-// A login is written in gopass's key-value shape, which passwords-droid and
+// A login is written in gopass's key-value shape, which pasaporte-android and
 // puente read: the password on the first line, then url and username, then
 // the export's other fields as "key: value" lines, then the otpauth:// line,
 // then the notes. A passkey entry has an empty first line and one

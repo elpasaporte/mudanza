@@ -6,7 +6,7 @@
 
 ## Introduction
 
-`mudanza` is a command-line tool that reads the export file of another password manager and writes each account into a gopass store, in the entry format that the rest of [elpasaporte](https://github.com/elpasaporte) reads: the Android client [passwords-droid](https://github.com/elpasaporte/passwords-droid), the browser extension [puente](https://github.com/elpasaporte/puente) and the auditor [revisor](https://github.com/elpasaporte/revisor).
+`mudanza` is a command-line tool that reads the export file of another password manager and writes each account into a gopass store, in the entry format that the rest of [elpasaporte](https://github.com/elpasaporte) reads: the Android client [pasaporte-android](https://github.com/elpasaporte/pasaporte-android), the browser extension [puente](https://github.com/elpasaporte/puente) and the auditor [revisor](https://github.com/elpasaporte/revisor).
 
 | Format | `--from` | What is imported |
 | --- | --- | --- |

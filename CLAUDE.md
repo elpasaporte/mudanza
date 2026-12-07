@@ -4,7 +4,7 @@ Guidance for Claude Code working in this repository.
 
 ## What this is
 
-`mudanza` is a Go CLI that imports Bitwarden JSON, 1Password 1PUX, Apple Passwords / Safari CSV, Google Password Manager CSV and FIDO CXF exports into a gopass store, in the entry format passwords-droid and puente read. The README has the formats, the naming rules, the conflict policies and the privacy model.
+`mudanza` is a Go CLI that imports Bitwarden JSON, 1Password 1PUX, Apple Passwords / Safari CSV, Google Password Manager CSV and FIDO CXF exports into a gopass store, in the entry format pasaporte-android and puente read. The README has the formats, the naming rules, the conflict policies and the privacy model.
 
 ## Commands
 
@@ -24,7 +24,7 @@ just lint
 - **Passkey lines come from gopass's own code.** `infra/passkey` wraps every passkey (CXF or Bitwarden) in a one-item CXF document and runs `passkey.ImportCXF` and `Credential.Encode` from gopass 1.17.6. Do not build the JSON line by hand. Bump gopass in `go.mod` with formato's vectors, and copy the new `vectors/gopass-<version>.json` from formato into `internal/infra/importer/testdata` unchanged.
 - **Secrets are `secret.Bytes` and are cleared.** Decode JSON strings with `secret.Bytes` (it unquotes into bytes), grow buffers with `secret.Append`, read CSV with `csvfile`, and wipe the export, the import and every entry body. A title, URL or username may be a string; a password, seed, note, field value or key may not.
 - **The report names entries and item titles only.** No secret goes into the output, a log line or an error; an importer's skip reason must not quote a value.
-- **Entry text follows passwords-droid's `PassEntry`**: password line, `url`, `username`, fields, the `otpauth://` line, notes. Names follow the gopass skill's layout (`websites/<domain>/<username>`, domain without `www.`, `passkeys/<rp-id>/<account>`); `naming.Segment` is gopass's `sanitizeName`.
+- **Entry text follows pasaporte-android's `PassEntry`**: password line, `url`, `username`, fields, the `otpauth://` line, notes. Names follow the gopass skill's layout (`websites/<domain>/<username>`, domain without `www.`, `passkeys/<rp-id>/<account>`); `naming.Segment` is gopass's `sanitizeName`.
 - **No test touches a real store.** Fixtures are made-up exports with `example.com` data; passkey keys are generated at run time, except formato's public test vectors. `TestGopass` uses a throwaway GPG home and gopass home, and kills its gpg-agent. Never run `gopass show` on a real store while working here.
 - **golangci-lint runs with `default: all`.** Suppress one line with `//nolint:<linter> // <reason>`; do not grow the disable list.
 - **Releases mirror revisor's**: `homebrew_casks`, the secret `HOMEBREW_TAP_GITHUB_TOKEN` (gopass `token/github/elpasaporte-homebrew-tap`), SBOMs and `actions/attest`. Keep `.goreleaser.yaml` in step with revisor's.

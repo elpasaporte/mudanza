@@ -1,5 +1,5 @@
 // Package naming turns what an export says about an account into the name of
-// a gopass entry, following the layout passwords-droid and puente read:
+// a gopass entry, following the layout pasaporte-android and puente read:
 // websites/<domain>/<username> for a login and passkeys/<rp-id>/<account> for
 // a passkey.
 package naming

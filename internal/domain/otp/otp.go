@@ -1,5 +1,5 @@
 // Package otp turns the one-time-code seed of an export into the otpauth://
-// URI gopass, passwords-droid and puente read from an entry.
+// URI gopass, pasaporte-android and puente read from an entry.
 package otp
 
 import (
