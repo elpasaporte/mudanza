@@ -1,5 +1,7 @@
 # mudanza
 
+![El Pasaporte logo: a passport with a key on its cover](https://raw.githubusercontent.com/elpasaporte/.github/main/brand/logo.svg)
+
 *Mudanza* is Spanish for "move", as in moving house: everything is packed in one place and unpacked in the next. This one moves passwords, one-time codes and passkeys from another password manager into a [gopass](https://www.gopass.pw/) store.
 
 ## Introduction
