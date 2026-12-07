@@ -1,0 +1,40 @@
+{
+  "encrypted": false,
+  "folders": [{ "id": "f1", "name": "Personal" }],
+  "items": [
+    {
+      "id": "i1",
+      "folderId": "f1",
+      "type": 1,
+      "reprompt": 0,
+      "name": "Example",
+      "notes": "Made up for the tests.",
+      "favorite": false,
+      "fields": [
+        { "name": "PIN", "value": "0000", "type": 1, "linkedId": null },
+        { "name": "Username", "value": null, "type": 3, "linkedId": 100 }
+      ],
+      "login": {
+        "uris": [
+          { "match": null, "uri": "https://www.example.com/login" },
+          { "match": null, "uri": "https://example.org" }
+        ],
+        "username": "alice@example.com",
+        "password": "bw-pass-1",
+        "totp": "JBSW Y3DP EHPK 3PXP",
+        "fido2Credentials": []
+      },
+      "collectionIds": null
+    },
+    {
+      "id": "i2",
+      "type": 1,
+      "name": "Game",
+      "notes": null,
+      "fields": [],
+      "login": { "uris": [{ "uri": "https://game.example" }], "username": "erin", "password": "bw-pass-2", "totp": "steam://ABCDEFGH" }
+    },
+    { "id": "i3", "type": 2, "name": "Wi-Fi notes", "notes": "made up", "secureNote": { "type": 0 } },
+    { "id": "i4", "type": 3, "name": "Test card", "card": { "number": "4111111111111111" } }
+  ]
+}

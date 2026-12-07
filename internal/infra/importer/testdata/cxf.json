@@ -1,0 +1,53 @@
+{
+  "version": { "major": 1, "minor": 0 },
+  "exporterRpId": "exporter.example",
+  "exporterDisplayName": "Example exporter",
+  "timestamp": 1765000000,
+  "accounts": [
+    {
+      "id": "AAAA",
+      "username": "",
+      "email": "",
+      "collections": [],
+      "items": [
+        {
+          "id": "AQ",
+          "creationAt": 1765000000,
+          "title": "Example",
+          "scope": { "urls": ["https://www.example.com/"], "androidApps": [] },
+          "credentials": [
+            {
+              "type": "basic-auth",
+              "username": { "fieldType": "string", "value": "alice" },
+              "password": { "fieldType": "concealed-string", "value": "cxf-pass-1" }
+            },
+            {
+              "type": "totp",
+              "secret": "JBSWY3DPEHPK3PXP",
+              "period": 30,
+              "digits": 8,
+              "username": "alice",
+              "algorithm": "sha256",
+              "issuer": "Example"
+            },
+            { "type": "note", "content": { "fieldType": "string", "value": "Made up for the tests." } },
+            {
+              "type": "custom-fields",
+              "label": "Extra",
+              "fields": [{ "fieldType": "concealed-string", "value": "4321", "label": "PIN" }]
+            }
+          ]
+        },
+        {
+          "id": "Ag",
+          "title": "App only",
+          "scope": { "urls": [], "androidApps": [{ "bundleId": "com.example.app" }] },
+          "credentials": [
+            { "type": "basic-auth", "username": { "fieldType": "string", "value": "bob" }, "password": { "fieldType": "concealed-string", "value": "cxf-pass-2" } },
+            { "type": "credit-card", "number": { "fieldType": "string", "value": "4111111111111111" } }
+          ]
+        }
+      ]
+    }
+  ]
+}

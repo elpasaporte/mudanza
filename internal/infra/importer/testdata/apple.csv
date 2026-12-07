@@ -1,0 +1,5 @@
+Title,URL,Username,Password,Notes,OTPAuth
+Example (alice@example.com),https://www.example.com/,alice@example.com,correct-horse-1,"Made up for the tests.
+Second line.",otpauth://totp/Example:alice@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Example
+shop.example.net (bob),https://shop.example.net/login,bob,"pa,ss""2",,
+Router,,admin,router-pass-3,,

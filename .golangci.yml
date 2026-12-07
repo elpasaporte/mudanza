@@ -1,0 +1,56 @@
+---
+version: "2"
+linters:
+  default: all
+  disable:
+    # Deprecated names: with `default: all` the old linter runs beside its
+    # replacement and reports everything twice.
+    - exhaustruct
+    - gomodguard
+    - wsl
+    # Keep the rest short. Each entry needs a one-line "why".
+    - depguard # needs a curated allowlist; turn it on when one exists
+    - gomodguard_v2 # same reason as depguard
+    - noinlineerr # inline error checks are idiomatic Go and keep err in the scope of the if
+    - tagliatelle # JSON members are the names the export formats use
+    - varnamelen # short receiver and loop names are idiomatic Go
+    - wsl_v5 # whitespace rules produce more churn than signal
+  settings:
+    exhaustruct_v5:
+      # Types whose fields are optional by design: a TOTP seed's settings
+      # default to 6 digits, 30 seconds and SHA1, and the library options
+      # default every field.
+      optional-patterns:
+        - ^github\.com/elpasaporte/mudanza/internal/domain/otp\.Params$
+        - ^github\.com/urfave/cli/v3\..+$
+    revive:
+      rules:
+        - name: exported
+          arguments: ["checkPrivateReceivers", "disableStutteringCheck"]
+        - name: package-comments
+        - name: var-naming
+    wrapcheck:
+      ignore-sigs:
+        - .Errorf(
+        - errors.New(
+        - errors.Unwrap(
+        - errors.Join(
+      ignore-package-globs:
+        # The packages of this module wrap their errors already.
+        - github.com/elpasaporte/mudanza/*
+  exclusions:
+    rules:
+      # A test table sets only the fields its case is about.
+      # A test table sets only the fields its case is about, and a fixture's
+      # literals read better where they are used than as constants.
+      - path: _test\.go
+        linters:
+          - exhaustruct_v5
+          - goconst
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+formatters:
+  enable:
+    - gofumpt
+    - goimports
