@@ -4,7 +4,7 @@ go 1.27
 
 require (
 	github.com/carlmjohnson/versioninfo v0.22.5
-	github.com/gopasspw/gopass v1.17.6
+	github.com/gopasspw/gopass v1.17.8
 	github.com/urfave/cli/v3 v3.14.0
 )
 
