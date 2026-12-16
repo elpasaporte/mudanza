@@ -4,7 +4,7 @@ Guidance for Claude Code working in this repository.
 
 ## What this is
 
-`mudanza` is a Go CLI that imports Bitwarden JSON, 1Password 1PUX, Apple Passwords / Safari CSV, Google Password Manager CSV and FIDO CXF exports into a gopass store, in the entry format pasaporte-android and puente read. The README has the formats, the naming rules, the conflict policies and the privacy model.
+`mudanza` is a Go CLI that imports Bitwarden JSON, 1Password 1PUX, Apple Passwords / Safari CSV, Google Password Manager CSV and FIDO CXF exports into a gopass store, in the entry format pasaporte-android and puente read. The README has the formats and the use; `docs/entries.md` has the naming rules, the entry format and the conflict policies, and `docs/design.md` the privacy model, the tests and the release.
 
 ## Commands
 
